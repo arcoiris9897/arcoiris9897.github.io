@@ -1,0 +1,1561 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Feliz Aniversario — Un regalo para ti</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Armitage&family=UnifrakturCook:wght@700&display=swap');
+  </style>
+
+  <style>
+    :root{
+      --bg:#fec5e5;
+      --accent:#de3163;
+      --dark:#2b0f14;
+      --muted:#7a4550;
+    }
+
+    body{
+      margin:0;
+      padding:0;
+      font-family:'Armitage', sans-serif;
+      background: var(--bg);
+      color:#2b0f14;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    .wrap{
+      width:980px;
+      max-width:96%;
+      background:rgba(255,255,255,0.4);
+      backdrop-filter:blur(5px);
+      border-radius:20px;
+      box-shadow:0 0 30px #2b0f145c, 0 0 80px #00000050 inset;
+      border: 4px solid #2b0f14;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .wrap::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border:3px double #2b0f14;
+      border-radius:16px;
+      pointer-events:none;
+      opacity:0.6;
+    }
+
+    .wrap::after{
+      content:"🦇";
+      position:absolute;
+      font-size:60px;
+      bottom:10px;
+      right:20px;
+      opacity:0.35;
+      transform:rotate(-20deg);
+      pointer-events:none;
+      animation: floatBat 4s ease-in-out infinite;
+    }
+
+    @keyframes floatBat{
+      0%,100%{ transform:translateY(0) rotate(-20deg); }
+      50%{ transform:translateY(-10px) rotate(-20deg); }
+    }
+
+    header{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:20px;
+    }
+
+    .logo{
+      width:70px;
+      height:70px;
+      border-radius:50%;
+      background:radial-gradient(circle, var(--accent), #7a102c, #2b0f14);
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:32px;
+      box-shadow:0 0 15px #2b0f14 inset;
+      border:2px solid #2b0f14;
+    }
+
+    h1{
+      font-family:'UnifrakturCook', cursive;
+      font-size:42px;
+      margin:0;
+      color:#2b0f14;
+      text-shadow:2px 2px 0 #de3163, 4px 4px 0 #2b0f14;
+    }
+
+    .main{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:20px;
+      padding:20px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.4);
+      padding:18px;
+      border-radius:12px;
+      border:2px solid #2b0f14;
+      box-shadow:0 0 15px #2b0f14 inset, 0 0 10px #de3163;
+    }
+
+    .typeout{
+      line-height:1.5;
+      font-size:18px;
+    }
+
+    .btn{
+      /* Convertido a 'a' tag, pero mantenemos el estilo de botón */
+      text-decoration: none; 
+      border:3px solid #2b0f14;
+      background:linear-gradient(135deg,#ff7ca2,#de3163);
+      padding:10px 16px;
+      border-radius:12px;
+      color:white;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.2s;
+      position:relative;
+      box-shadow:0 4px 0 #2b0f14;
+      animation: bounce 3s ease-in-out infinite;
+    }
+
+    @keyframes bounce{
+      0%,100%{ transform:translateY(0); }
+      50%{ transform:translateY(-5px); }
+    }
+
+    .btn::after{
+      content:"✦";
+      position:absolute;
+      top:-12px;
+      right:-10px;
+      opacity:0;
+      transition:0.3s;
+      font-size:14px;
+    }
+
+    .btn:hover{
+      transform:translateY(-4px) scale(1.05);
+      box-shadow:0 6px 0 #2b0f14;
+      filter:brightness(1.2);
+    }
+    .btn:hover::after{
+      opacity:1;
+      animation: sparkle 1s infinite;
+    }
+
+    @keyframes sparkle{
+      0%,100%{ transform:scale(1) rotate(0deg); }
+      50%{ transform:scale(1.3) rotate(20deg); }
+    }
+
+    .btn:active{
+      transform:translateY(2px);
+      box-shadow:0 2px 0 #2b0f14 inset;
+    }
+
+    .photo{
+      height:260px;
+      overflow:hidden;
+      border-radius:14px;
+      border:2px solid #2b0f14;
+      box-shadow:0 0 10px #2b0f14 inset;
+    }
+
+    .slideshow{
+      display:flex;
+      gap:8px;
+      overflow:auto;
+      padding-bottom:8px;
+    }
+
+    .slide{
+      width:100px;
+      height:70px;
+      border-radius:8px;
+      border:2px solid #2b0f14;
+      background:#ffd4e1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:12px;
+      cursor:pointer;
+      color:#2b0f14;
+    }
+
+    .music-player{
+      margin-top:12px;
+      border:2px solid var(--dark);
+      border-radius:12px;
+      background:rgba(255,255,255,0.5);
+      padding:8px;
+      text-align:center;
+    }
+
+    #playPauseBtn{
+      padding:8px 16px;
+      font-size:16px;
+      font-weight:bold;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      background:linear-gradient(135deg,#ff7ca2,#de3163);
+      color:white;
+      box-shadow:0 3px 0 #2b0f14;
+    }
+
+    /* Estilos para el reproductor de YouTube, asegurando que solo se vea el botón si lo necesitas */
+    #player-container {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 1px; /* Casi invisible */
+        height: 1px;
+        overflow: hidden;
+        z-index: -1; /* Lo pone por debajo de todo */
+    }
+
+
+  </style>
+</head>
+
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="logo">❤</div>
+    <div>
+      <h1>Feliz aniversario, mi vida</h1>
+      <p style="color:#2b0f14; font-weight:600;">Por más momentos junto a ti</p>
+    </div>
+  </header>
+
+  <div class="main">
+
+    <div>
+      <div class="card">
+        <h2 style="font-family:'Didact Gothic';color:#2b0f14;">Para Mi Cerezita:</h2>
+        <div id="typed" class="typeout">
+          <p>Mi dulce cerezita&nbsp;</p>
+        </div>
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="card">
+        <h3 style="font-family:'Didact Gothic';color:#2b0f14;">Pequeños juegos</h3>
+        <p style="color:#2b0f14;">Pulsa el corazón para ver los juegos.</p>
+        <a href="menu.html" class="btn">♡</a>
+      </div>
+    </div>
+
+    <aside>
+      <div class="photo card">
+        <img src="../cindylu/cereza y fresa/fa66d198-8009-47bc-80e6-c25e462f861e.jpg" id="mainPhoto" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+
+      <a href="galeria.html" class="btn" style="margin-top:8px; display:inline-block;">🖼️ Galería</a>
+      <input type="file" id="photoInput" style="display:none;">
+
+
+      <div class="music-player">
+        <button id="playPauseBtn">▶ Reproducir / Pausar</button>
+        <p style="font-size:12px; margin: 4px 0 0;">(Click para iniciar la playlist de fondo)</p>
+      </div>
+
+    </aside>
+
+  </div>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<div id="player-container">
+    <div id="player"></div>
+</div>
+
+<script>
+// La lista de canciones ya está bien, solo necesitas cambiar los Video IDs si quieres otra música.
+const songs = [
+  "Vm3JI3r2vGM",
+  "ZhIsAZO5gl0",
+  "K2tbQ_g2VbQ",
+  "RQzlSXwHOJg",
+  "SSP3UvM62Ds",
+  "MzNduKt0ylU",
+  "R6_jFe6DmkY"
+];
+
+let currentSong = 0;
+let player;
+
+// Función que se llama cuando la API de YouTube está lista
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('player', {
+    height: '80',
+    width: '100%',
+    videoId: songs[currentSong],
+    playerVars: {
+      'controls': 0, // Oculta los controles nativos
+      'modestbranding': 1,
+      'rel': 0,
+      'showinfo': 0,
+      'autoplay': 0 // Se inicia con el botón por las políticas de los navegadores
+    },
+    events: {
+      'onStateChange': onPlayerStateChange
+    }
+  });
+}
+
+// Lógica para avanzar a la siguiente canción al terminar
+function onPlayerStateChange(event) {
+  if(event.data === YT.PlayerState.ENDED){
+    currentSong++;
+    if(currentSong >= songs.length) currentSong = 0;
+    player.loadVideoById(songs[currentSong]);
+  }
+}
+
+// Lógica para el botón de Play/Pause
+const playPauseBtn = document.getElementById('playPauseBtn');
+playPauseBtn.addEventListener('click', ()=>{
+  const state = player.getPlayerState();
+  if(state === YT.PlayerState.PLAYING){
+    player.pauseVideo();
+    playPauseBtn.textContent = '▶ Reproducir / Pausar';
+  } else {
+    player.playVideo();
+    playPauseBtn.textContent = '⏸ Reproducir / Pausar';
+  }
+});
+
+/* LÓGICA DE FOTOS (Se mantiene) */
+const mainPhoto = document.getElementById('mainPhoto');
+const photoInput = document.getElementById('photoInput');
+const slideshow = document.getElementById('slideshow');
+// NOTA: 'slideshow' no está en tu HTML, pero se mantiene en el script
+// por si planeas añadirlo más adelante.
+
+photoInput.addEventListener('change', e=>{
+  const f = e.target.files[0];
+  if(!f) return;
+  const url = URL.createObjectURL(f);
+  mainPhoto.src = url;
+
+  // Si tuvieras un div con id="slideshow" descomenta el siguiente bloque
+  /*
+  const el = document.createElement('div');
+  el.className = "slide";
+  el.style.background = `url(${url}) center/cover`;
+  el.addEventListener('click', ()=> mainPhoto.src = url);
+  slideshow.appendChild(el);
+  */
+});
+</script>
+
+</body>
+</html>
+
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Galería con vista grande</title>
+
+<style>
+body {
+  font-family:'Armitage', sans-serif;
+  background:#fec5e5;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+
+.wrap {
+  width:900px;
+  background:rgba(255,255,255,0.4);
+  padding:20px;
+  border-radius:16px;
+  border:4px solid #2b0f14;
+}
+
+h1 {
+  font-family:'UnifrakturCook', cursive;
+  text-align:center;
+  color:#2b0f14;
+  text-shadow:2px 2px 0 #de3163, 4px 4px 0 #2b0f14;
+}
+
+.big-photo {
+  width:100%;
+  height:400px;
+  object-fit:cover;
+  border-radius:12px;
+  border:4px solid #2b0f14;
+  box-shadow:0 0 15px #2b0f14 inset, 0 0 10px #de3163;
+  margin-bottom:16px;
+}
+
+.thumbnails {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.thumbnail {
+  width:120px;
+  height:80px;
+  border:3px solid #2b0f14;
+  border-radius:12px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:0.3s;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.thumbnail img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.thumbnail.selected {
+  transform:scale(1.05);
+  box-shadow:0 0 15px #de3163, 0 0 10px #2b0f14 inset;
+}
+
+.btn {
+  display:inline-block;
+  margin-bottom:16px;
+  padding:10px 16px;
+  font-weight:bold;
+  color:white;
+  border-radius:12px;
+  background:linear-gradient(135deg,#ff7ca2,#de3163);
+  border:3px solid #2b0f14;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h1>Galería</h1>
+
+  <!-- Imagen grande -->
+  <!-- Botón para añadir fotos -->
+  <label class="btn" for="photoInput">📷 Añadir fotos</label>
+  <input type="file" id="photoInput" multiple accept="image/*" style="display:none;">
+
+  <!-- Botón para guardar la galería -->
+  <button class="btn" id="saveGalleryBtn">💾 Guardar galería</button>
+
+  <!-- Galería de miniaturas -->
+  <div class="thumbnails" id="thumbnails">
+    <div class="thumbnail"><img src="../cindylu/cereza y fresa/fa66d198-8009-47bc-80e6-c25e462f861e.jpg" alt=""/></div>
+    <div class="thumbnail"><img src="../cindylu/cereza y fresa/e584cefe-66e8-4899-b4fc-2f4ef20f2535.jpg" alt=""/></div>
+    <div class="thumbnail"><img src="../cindylu/cereza y fresa/43c9c895-7750-48ad-86c8-ccc1bb614c08.jpg" alt=""/></div>
+    <div class="thumbnail"><img src="../cindylu/cereza y fresa/4ffeb0a8-dd7a-4ff2-b3e5-27cb0a3ba191.jpg" alt=""/></div>
+  </div>
+</div>
+
+<script>
+const photoInput = document.getElementById('photoInput');
+const mainPhoto = document.getElementById('mainPhoto');
+const thumbnails = document.getElementById('thumbnails');
+const saveGalleryBtn = document.getElementById('saveGalleryBtn');
+
+let thumbContainers = Array.from(thumbnails.children);
+
+// Función para mostrar imagen grande
+function setBigPhoto(url, thumbEl){
+  mainPhoto.src = url;
+  thumbContainers.forEach(t => t.classList.remove('selected'));
+  if(thumbEl) thumbEl.classList.add('selected');
+}
+
+// Función para agregar miniaturas
+function addThumbnail(url){
+  const emptyThumb = thumbContainers.find(t => !t.querySelector('img'));
+  let thumbEl;
+  if(emptyThumb){
+    const img = document.createElement('img');
+    img.src = url;
+    emptyThumb.appendChild(img);
+    emptyThumb.addEventListener('click', ()=> setBigPhoto(url, emptyThumb));
+    thumbEl = emptyThumb;
+  } else {
+    const newThumb = document.createElement('div');
+    newThumb.className = 'thumbnail';
+    const img = document.createElement('img');
+    img.src = url;
+    newThumb.appendChild(img);
+    newThumb.addEventListener('click', ()=> setBigPhoto(url, newThumb));
+    thumbnails.appendChild(newThumb);
+    thumbContainers.push(newThumb);
+    thumbEl = newThumb;
+  }
+
+  // Mostrar la primera foto automáticamente
+  if(!mainPhoto.src){
+    setBigPhoto(url, thumbEl);
+  }
+}
+
+// Añadir fotos desde input
+photoInput.addEventListener('change', e=>{
+  const files = Array.from(e.target.files);
+  files.forEach(f=>{
+    const url = URL.createObjectURL(f);
+    addThumbnail(url);
+  });
+});
+
+// Guardar galería en localStorage
+saveGalleryBtn.addEventListener('click', ()=>{
+  const images = Array.from(thumbnails.querySelectorAll('img')).map(img => img.src);
+  localStorage.setItem('savedGallery', JSON.stringify(images));
+  alert("Galería guardada correctamente y se mantendrá al recargar la página!");
+});
+
+// Cargar galería guardada al iniciar
+window.addEventListener('load', ()=>{
+  const saved = JSON.parse(localStorage.getItem('savedGallery') || "[]");
+  saved.forEach(url => addThumbnail(url));
+});
+</script>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memoria Gótico-Kawaii Escalable</title>
+
+<!-- Tipografía gótica -->
+<link href="https://fonts.googleapis.com/css2?family=Armitage&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #fec5e5;
+  --accent: #de3163;
+  --dark: #2b0f14;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  font-family: 'Armitage', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  color: var(--dark);
+  padding-top: 30px;
+}
+
+h1 {
+  font-family: 'Armitage', sans-serif;
+  color: var(--dark);
+  text-shadow: 1px 1px var(--accent);
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-gap: 15px;
+  backdrop-filter: blur(3px);
+  background: rgba(255,255,255,0.2);
+  padding: 20px;
+  border: 4px solid var(--dark);
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(43,15,20,0.5), inset 0 0 60px rgba(43,15,20,0.3);
+  margin-bottom: 20px;
+}
+
+.card {
+  width: 80px;
+  height: 80px;
+  background-color: #fff0f5;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 2px solid var(--dark);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+  position: relative;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px var(--accent);
+}
+
+.card.flipped {
+  background-color: var(--accent);
+  color: #fff;
+  transform: rotateY(180deg) scale(1.05);
+}
+
+.card::after {
+  content: '｡◕‿◕｡';
+  font-size: 12px;
+  color: #fff;
+  position: absolute;
+  bottom: 5px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card.flipped::after {
+  opacity: 1;
+}
+
+button {
+  margin: 5px;
+  padding: 10px 18px;
+  border: 3px solid var(--dark);
+  background: linear-gradient(135deg, #ff7ca2, var(--accent));
+  color: white;
+  border-radius: 12px;
+  font-family:'Armitage', sans-serif;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--dark);
+  transition: transform 0.2s, filter 0.2s;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.05);
+  filter: brightness(1.15);
+}
+</style>
+</head>
+<body>
+
+<h1>Memoria Gótico-Kawaii</h1>
+<div class="grid" id="game-board"></div>
+<div>
+  <button id="shuffleBtn">Mezclar Piezas</button>
+  <button id="nextLevelBtn">Siguiente Nivel</button>
+</div>
+
+<script>
+let level = 1; // Nivel inicial
+let maxPairs = 25;
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+
+const symbolsPool = ['❤️','🦇','💖','🌙','🌹','🖤','🕷️','🦉','🩸','🔮','🗝️','🧛‍♀️','🧟‍♀️','🦉','🩰','⚰️','🕸️','🩷','🖤','🦇','🌌','💀','🕯️','🌹','🖤'];
+
+const board = document.getElementById('game-board');
+const shuffleBtn = document.getElementById('shuffleBtn');
+const nextLevelBtn = document.getElementById('nextLevelBtn');
+
+// Mezclar array
+function shuffle(array) {
+  for (let i = array.length -1; i>0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+// Inicializar nivel
+function initLevel() {
+  board.innerHTML = '';
+  firstCard = null;
+  secondCard = null;
+  lockBoard = false;
+
+  let pairs = Math.min(level + 2, maxPairs); // Aumenta pares cada nivel hasta 25
+  let symbols = shuffle(symbolsPool).slice(0, pairs);
+  let gameSymbols = shuffle([...symbols, ...symbols]); // duplicar para parejas
+
+  // Ajustar columnas de grid según cantidad de pares
+  let cols = Math.ceil(Math.sqrt(gameSymbols.length));
+  board.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+
+  gameSymbols.forEach(symbol => {
+    const card = document.createElement('div');
+    card.classList.add('card');
+    card.dataset.symbol = symbol;
+    card.addEventListener('click', flipCard);
+    board.appendChild(card);
+  });
+}
+
+function flipCard() {
+  if(lockBoard) return;
+  if(this === firstCard) return;
+
+  this.textContent = this.dataset.symbol;
+  this.classList.add('flipped');
+
+  if(!firstCard){
+    firstCard = this;
+    return;
+  }
+
+  secondCard = this;
+  lockBoard = true;
+
+  checkMatch();
+}
+
+function checkMatch() {
+  if(firstCard.dataset.symbol === secondCard.dataset.symbol){
+    firstCard.removeEventListener('click', flipCard);
+    secondCard.removeEventListener('click', flipCard);
+    resetBoard();
+    checkLevelComplete();
+  } else {
+    setTimeout(() => {
+      firstCard.textContent = '';
+      secondCard.textContent = '';
+      firstCard.classList.remove('flipped');
+      secondCard.classList.remove('flipped');
+      resetBoard();
+    }, 1000);
+  }
+}
+
+function resetBoard(){
+  [firstCard, secondCard, lockBoard] = [null, null, false];
+}
+
+// Comprobar si terminó el nivel
+function checkLevelComplete(){
+  const remaining = Array.from(board.children).filter(c=>!c.classList.contains('flipped'));
+  if(remaining.length === 0){
+    alert(`¡Nivel ${level} completado! 💖`);
+  }
+}
+
+shuffleBtn.addEventListener('click', () => {
+  const cards = Array.from(board.children);
+  shuffle(cards);
+  cards.forEach(card => board.appendChild(card));
+});
+
+nextLevelBtn.addEventListener('click', () => {
+  if(level < maxPairs){
+    level++;
+    initLevel();
+  } else {
+    alert("¡Has alcanzado el nivel máximo! 🖤");
+  }
+});
+
+// Iniciar primer nivel
+initLevel();
+</script>
+
+</body>
+</html>
+
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Menú de Juegos — Gótico Kawaii</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Armitage&family=UnifrakturCook:wght@700&display=swap');
+
+/* Colores y variables */
+:root{
+  --bg:#fec5e5;
+  --accent:#de3163;
+  --dark:#2b0f14;
+  --muted:#7a4550;
+}
+
+/* General */
+body{
+  margin:0;
+  padding:0;
+  font-family:'Armitage', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+}
+
+/* Contenedor principal */
+.wrap{
+  width:800px;
+  max-width:96%;
+  background:rgba(255,255,255,0.4);
+  backdrop-filter:blur(5px);
+  border-radius:20px;
+  border:4px solid var(--dark);
+  box-shadow:0 0 30px var(--dark)50, 0 0 80px var(--dark)50 inset;
+  padding:30px;
+  text-align:center;
+  position:relative;
+}
+
+/* Header */
+header{
+  margin-bottom:30px;
+}
+
+.logo{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:radial-gradient(circle, var(--accent), #7a102c, var(--dark));
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  margin:0 auto 10px auto;
+  box-shadow:0 0 15px var(--dark) inset;
+  border:2px solid var(--dark);
+}
+
+h1{
+  font-family:'UnifrakturCook', cursive;
+  font-size:36px;
+  margin:0;
+  color: var(--dark);
+  text-shadow:2px 2px 0 var(--accent), 4px 4px 0 var(--dark);
+}
+
+/* Botones kawaii para el menú */
+.menu-btn{
+  display:block;
+  width:200px;
+  margin:20px auto;
+  padding:15px 20px;
+  border:3px solid var(--dark);
+  border-radius:12px;
+  background:linear-gradient(135deg,#ff7ca2,var(--accent));
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+  font-size:18px;
+  position:relative;
+  box-shadow:0 4px 0 var(--dark);
+  transition:0.2s;
+  animation: bounce 3s ease-in-out infinite;
+}
+
+@keyframes bounce{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-5px); }
+}
+
+.menu-btn:hover{
+  transform:translateY(-4px) scale(1.05);
+  box-shadow:0 6px 0 var(--dark);
+  filter:brightness(1.2);
+}
+
+.menu-btn:active{
+  transform:translateY(2px);
+  box-shadow:0 2px 0 var(--dark) inset;
+}
+
+/* Pie de página */
+footer{
+  margin-top:30px;
+  font-size:14px;
+  color:var(--dark);
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">❤</div>
+    <h1>Menú de Juegos</h1>
+    <p style="font-family:'Didact Gothic'; font-weight:600; color:var(--dark);">Selecciona tu mini juego favorito</p>
+  </header>
+
+<div>
+    <a href="minijuego de amor 2.html" class="menu-btn">💖 Mini Juego de Amor</a> 
+    
+    <a href="puzzle romantico.html" class="menu-btn">🖤 Puzzle Romántico</a>
+    
+    <a href="trivia del amor 2.html" class="menu-btn">💌 Trivia del Amor</a>
+    
+    <a href="memoria de corazones.html" class="menu-btn">❤️ Memoria de Corazones</a>
+</div>
+  <footer>
+  </footer>
+</div>
+</body>
+</html>
+
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mini Juego de Amor — Gótico Kawaii</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Armitage&family=UnifrakturCook:wght@700&display=swap');
+
+:root{
+  --bg:#fec5e5;
+  --accent:#de3163;
+  --dark:#2b0f14;
+  --muted:#7a4550;
+}
+
+/* General */
+body{
+  margin:0;
+  padding:0;
+  font-family:'Armitage', sans-serif;
+  background: var(--bg);
+  color:#2b0f14;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+/* Container */
+.wrap{
+  width:800px;
+  max-width:96%;
+  background:rgba(255,255,255,0.4);
+  backdrop-filter:blur(5px);
+  border-radius:20px;
+  border:4px solid var(--dark);
+  box-shadow:0 0 30px var(--dark)50, 0 0 80px var(--dark)50 inset;
+  padding:20px;
+  position:relative;
+}
+
+/* Header */
+header{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding-bottom:20px;
+  border-bottom:2px solid var(--dark);
+}
+
+.logo{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:radial-gradient(circle, var(--accent), #7a102c, var(--dark));
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  box-shadow:0 0 15px var(--dark) inset;
+  border:2px solid var(--dark);
+}
+
+h1{
+  font-family:'UnifrakturCook', cursive;
+  font-size:36px;
+  margin:0;
+  color:var(--dark);
+  text-shadow:2px 2px 0 var(--accent), 4px 4px 0 var(--dark);
+}
+
+/* Mini juego */
+#gameContainer{
+  position:relative;
+  width:100%;
+  height:350px;
+  background:#fde0eb;
+  border:2px solid var(--dark);
+  border-radius:16px;
+  overflow:hidden;
+  margin-top:20px;
+}
+
+/* Corazones */
+.heart{
+  position:absolute;
+  font-size:28px;
+  cursor:pointer;
+  user-select:none;
+  animation: floatHeart 4s linear infinite;
+}
+
+@keyframes floatHeart{
+  0%{ transform:translateY(-30px) rotate(0deg); }
+  50%{ transform:translateY(160px) rotate(15deg); }
+  100%{ transform:translateY(350px) rotate(-15deg); }
+}
+
+/* Botones kawaii */
+.btn{
+  border:3px solid var(--dark);
+  background:linear-gradient(135deg,#ff7ca2,var(--accent));
+  padding:12px 20px;
+  border-radius:12px;
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.2s;
+  position:relative;
+  box-shadow:0 4px 0 var(--dark);
+  animation: bounce 3s ease-in-out infinite;
+  margin-top:12px;
+}
+
+@keyframes bounce{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-5px); }
+}
+
+.btn:hover{
+  transform:translateY(-4px) scale(1.05);
+  box-shadow:0 6px 0 var(--dark);
+  filter:brightness(1.2);
+}
+
+.btn:active{
+  transform:translateY(2px);
+  box-shadow:0 2px 0 var(--dark) inset;
+}
+
+/* Score */
+#score{
+  font-weight:bold;
+  margin-top:12px;
+  font-size:18px;
+  color:var(--dark);
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">❤</div>
+    <div>
+      <h1>Mini Juego de Amor</h1>
+      <p style="color:var(--dark); font-weight:600;">Atrapa los corazones y gana puntos 💖</p>
+    </div>
+  </header>
+
+  <div id="gameContainer"></div>
+  <div id="score">Puntos: 0</div>
+  <button class="btn" id="startGame">Iniciar Juego</button>
+</div>
+
+<script>
+const gameContainer = document.getElementById('gameContainer');
+const startGameBtn = document.getElementById('startGame');
+const scoreEl = document.getElementById('score');
+let score = 0;
+let gameInterval;
+
+function createHeart(){
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = Math.random()*(gameContainer.offsetWidth-30)+'px';
+  heart.textContent = '💖';
+  gameContainer.appendChild(heart);
+
+  heart.addEventListener('click', ()=>{
+    score += 1;
+    scoreEl.textContent = "Puntos: "+score;
+    heart.remove();
+  });
+
+  setTimeout(()=>heart.remove(),4000);
+}
+
+startGameBtn.addEventListener('click', ()=>{
+  score = 0;
+  scoreEl.textContent = "Puntos: 0";
+  clearInterval(gameInterval);
+  gameInterval = setInterval(createHeart, 800);
+});
+</script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puzzle Gótico‑Sáfico</title>
+
+<!-- Tipografía gótica -->
+<link href="https://fonts.googleapis.com/css2?family=Armitage&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #fec5e5;
+  --accent: #de3163;
+  --dark: #2b0f14;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  font-family: 'Armitage', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+.puzzle-container {
+  position: relative;
+  width: 90%;
+  max-width: 600px;
+  border: 4px solid var(--dark);
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(43,15,20,0.5), inset 0 0 60px rgba(43,15,20,0.3);
+  overflow: hidden;
+  background: rgba(255,255,255,0.2);
+}
+
+.puzzle-container::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background: url('https://i.etsystatic.com/41822954/r/il/5e5afc/6292211918/il_570xN.6292211918_k4np.jpg') center/cover no-repeat;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.puzzle-content {
+  position: relative;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+  z-index: 1;
+}
+
+h1 {
+  font-family:'Armitage', sans-serif;
+  text-align: center;
+  color: var(--dark);
+  text-shadow: 1px 1px var(--accent);
+}
+
+#puzzle {
+  display: grid;
+  gap: 2px;
+  margin-top: 20px;
+  border: 2px solid var(--dark);
+  border-radius: 12px;
+  user-select: none;
+}
+
+.piece {
+  width: 100%;
+  padding-bottom: 100%; /* cuadrado */
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--dark);
+  cursor: grab;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.piece.dragging {
+  opacity: 0.7;
+  transform: scale(1.1);
+  z-index: 10;
+}
+
+button {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 3px solid var(--dark);
+  background: linear-gradient(135deg, #ff7ca2, var(--accent));
+  color: white;
+  border-radius: 12px;
+  text-decoration: none;
+  font-family:'Armitage', sans-serif;
+  font-weight: bold;
+  margin-top: 20px;
+  margin-right: 10px;
+  box-shadow: 0 4px 0 var(--dark);
+  transition: transform 0.2s, filter 0.2s;
+}
+
+button:hover {
+  transform: translateY(-4px) scale(1.05);
+  filter: brightness(1.15);
+}
+
+/* Mensaje de felicitación */
+#congrats {
+  position: absolute;
+  inset:0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family:'Armitage', sans-serif;
+  font-size: 2em;
+  color: #ff1493;
+  text-shadow: 2px 2px var(--dark);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+  z-index: 20;
+}
+</style>
+</head>
+<body>
+
+<div class="puzzle-container">
+  <div class="puzzle-content">
+    <h1>Puzzle Romántico</h1>
+    <div id="puzzle"></div>
+    <div style="text-align:center;">
+      <button id="shuffleBtn">Mezclar piezas</button>
+      <button id="finishBtn">Finalizar</button>
+    </div>
+  </div>
+  <div id="congrats"></div>
+</div>
+
+<script>
+const rows = 3;
+const cols = 3;
+const puzzleEl = document.getElementById('puzzle');
+const shuffleBtn = document.getElementById('shuffleBtn');
+const finishBtn = document.getElementById('finishBtn');
+const congratsEl = document.getElementById('congrats');
+const imageURL = 'https://i.etsystatic.com/41822954/r/il/5e5afc/6292211918/il_570xN.6292211918_k4np.jpg';
+let pieces = [];
+let draggedPiece = null;
+
+// Crear piezas
+for(let r=0;r<rows;r++){
+  for(let c=0;c<cols;c++){
+    const piece = document.createElement('div');
+    piece.classList.add('piece');
+    piece.style.backgroundImage = `url(${imageURL})`;
+    piece.style.backgroundSize = `${cols*100}% ${rows*100}%`;
+    piece.style.backgroundPosition = `${(-c*100)/(cols-1)}% ${(-r*100)/(rows-1)}%`;
+    piece.dataset.row = r;
+    piece.dataset.col = c;
+
+    piece.setAttribute('draggable', true);
+    piece.addEventListener('dragstart', dragStart);
+    piece.addEventListener('dragover', dragOver);
+    piece.addEventListener('drop', dropPiece);
+    piece.addEventListener('dragend', dragEnd);
+
+    puzzleEl.appendChild(piece);
+    pieces.push(piece);
+  }
+}
+
+puzzleEl.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+
+// Drag & Drop
+function dragStart(e){
+  draggedPiece = e.currentTarget;
+  draggedPiece.classList.add('dragging');
+}
+
+function dragOver(e){
+  e.preventDefault();
+}
+
+function dropPiece(e){
+  e.preventDefault();
+  const target = e.currentTarget;
+  if(target === draggedPiece) return;
+
+  const tempRow = draggedPiece.dataset.row;
+  const tempCol = draggedPiece.dataset.col;
+  draggedPiece.dataset.row = target.dataset.row;
+  draggedPiece.dataset.col = target.dataset.col;
+  target.dataset.row = tempRow;
+  target.dataset.col = tempCol;
+
+  updateGrid();
+}
+
+function dragEnd(){
+  draggedPiece.classList.remove('dragging');
+  draggedPiece = null;
+}
+
+function updateGrid(){
+  pieces.forEach(p=>{
+    p.style.order = parseInt(p.dataset.row)*cols + parseInt(p.dataset.col);
+  });
+}
+
+shuffleBtn.addEventListener('click', ()=>{
+  for(let i=0;i<100;i++){
+    const a = pieces[Math.floor(Math.random()*pieces.length)];
+    const b = pieces[Math.floor(Math.random()*pieces.length)];
+    const tempRow = a.dataset.row;
+    const tempCol = a.dataset.col;
+    a.dataset.row = b.dataset.row;
+    a.dataset.col = b.dataset.col;
+    b.dataset.row = tempRow;
+    b.dataset.col = tempCol;
+  }
+  updateGrid();
+  congratsEl.style.opacity = 0; // Ocultar mensaje si se mezcla
+});
+
+// Botón finalizar
+finishBtn.addEventListener('click', ()=>{
+  // Mostrar frase
+  const phrases = ["¡Genial!", "Eres la mejor", "Te amo ❤️", "¡Perfecto, mi amor!"];
+  const phrase = phrases[Math.floor(Math.random()*phrases.length)];
+  congratsEl.textContent = phrase;
+  congratsEl.style.opacity = 1;
+});
+
+updateGrid();
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trivia del Amor Gótico-Kawaii</title>
+
+<!-- Tipografía gótica -->
+<link href="https://fonts.googleapis.com/css2?family=Armitage&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #fec5e5;
+  --accent: #de3163;
+  --dark: #2b0f14;
+  --highlight: #ff7ca2;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  font-family: 'Armitage', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: var(--dark);
+}
+
+.trivia-container {
+  background: rgba(255,255,255,0.2);
+  border: 4px solid var(--dark);
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(43,15,20,0.5), inset 0 0 60px rgba(43,15,20,0.3);
+  padding: 20px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+}
+
+.trivia-container::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background: url('https://i.etsystatic.com/41822954/r/il/5e5afc/6292211918/il_570xN.6292211918_k4np.jpg') center/cover no-repeat;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.trivia-content {
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(3px);
+}
+
+h1 {
+  font-family:'Armitage', sans-serif;
+  color: var(--dark);
+  text-shadow: 1px 1px var(--accent);
+}
+
+button {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 3px solid var(--dark);
+  background: linear-gradient(135deg, #ff7ca2, var(--accent));
+  color: white;
+  border-radius: 12px;
+  font-family:'Armitage', sans-serif;
+  font-weight: bold;
+  margin: 8px 0;
+  box-shadow: 0 4px 0 var(--dark);
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.05);
+  filter: brightness(1.15);
+}
+
+.option {
+  display: block;
+  margin: 8px 0;
+  transition: all 0.2s;
+}
+
+.option.selected {
+  background: linear-gradient(135deg, #ffb6c1, #ff7ca2);
+  box-shadow: 0 0 15px #ff7ca2;
+  transform: scale(1.05);
+}
+
+#result {
+  display: none;
+  margin-top: 20px;
+}
+
+#result h2 {
+  font-family:'Armitage', sans-serif;
+  font-size: 2em;
+  color: var(--accent);
+  text-shadow: 2px 2px var(--dark);
+}
+</style>
+</head>
+<body>
+
+<div class="trivia-container">
+  <div class="trivia-content" id="triviaContent">
+    <h1>Trivia del Amor ❤️</h1>
+    <div id="question"></div>
+    <div id="options"></div>
+    <button id="nextBtn">Siguiente Pregunta</button>
+  </div>
+</div>
+
+<div id="result">
+  <h2>¡Eres maravillosa! 💖</h2>
+</div>
+
+<script>
+// Preguntas
+const questions = [
+  {
+    q: "Si fueras una flor, ¿cuál sería?",
+    options: ["Rosa", "Lirio", "Orquídea", "Girasol"]
+  },
+  {
+    q: "¿Cuál es tu recuerdo favorito juntos?",
+    options: ["Nuestro primer beso", "La primera cita", "El primer viaje", "Todas las anteriores"]
+  },
+  {
+    q: "¿Qué canción describe mejor nuestro amor?",
+    options: ["Una balada romántica", "Una canción alegre", "Una canción triste", "Nuestra canción especial"]
+  },
+  {
+    q: "¿Cuál es nuestro apodo secreto?",
+    options: ["Cariño", "Mi amor", "Gatita", "Corazón"]
+  }
+];
+
+let current = 0;
+let answers = [];
+
+const questionEl = document.getElementById('question');
+const optionsEl = document.getElementById('options');
+const nextBtn = document.getElementById('nextBtn');
+const triviaContent = document.getElementById('triviaContent');
+const resultEl = document.getElementById('result');
+
+function showQuestion() {
+  const q = questions[current];
+  questionEl.textContent = q.q;
+  optionsEl.innerHTML = "";
+
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.textContent = opt;
+    btn.classList.add('option');
+    btn.onclick = () => selectAnswer(idx, btn);
+    optionsEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(idx, btn) {
+  if(btn.classList.contains('selected')) return;
+  btn.classList.add('selected');
+  answers[current] = questions[current].options[idx];
+  // Bloquear demás botones
+  [...optionsEl.children].forEach(b => {
+    if(b !== btn) b.disabled = true;
+  });
+}
+
+nextBtn.addEventListener('click', () => {
+  current++;
+  if(current < questions.length){
+    showQuestion();
+  } else {
+    triviaContent.style.display = 'none';
+    resultEl.style.display = 'block';
+    console.log("Respuestas seleccionadas:", answers);
+  }
+});
+
+// Inicializar
+showQuestion();
+</script>
+
+</body>
+</html>
